@@ -248,6 +248,16 @@ erDiagram
 - Para tablas con clave "No tiene clave", en implementación SQL conviene agregar `id` surrogate e índices por campos de consulta.
 - Para diseño físico final, falta mapear tipos/longitudes desde un diccionario de datos detallado por campo.
 
+## Objetos de soporte para el taller
+Para completar la trazabilidad del proceso de conciliacion, se propone agregar objetos SQL de apoyo para la ejecucion.
+
+| Objeto | Proposito |
+|---|---|
+| `GLRPT_CTL_PARAMETROS` | Almacenar parametros de corrida: banco, sucursal, moneda, rango de cuentas, fecha proceso, ruta IFS y modo de ejecucion. |
+| `GLRPT_BITACORA_EJECUCION` | Registrar inicio, fin, mensajes, severidad y estado final de cada corrida. |
+
+Estos objetos no sustituyen las tablas operativas existentes; sirven para control, auditoria y certificacion del modulo.
+
 ## Diccionario de tablas normalizado (enriquecido)
 
 Esta version amplia cada tabla con campos funcionales y operativos para facilitar el diseno fisico de la BD.
